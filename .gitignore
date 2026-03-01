@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# OS files
+.DS_Store
+
+# Local FFmpeg binaries (do not commit third-party binaries)
+ffmpeg
+ffmpeg.exe
+
+# Virtual environments
+.venv/
+venv/
+env/
