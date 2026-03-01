@@ -48,14 +48,22 @@ class CompactVideoConverter:
     
     def ensure_ffmpeg(self):
         """Check for ffmpeg or offer to download"""
-        local_ffmpeg = "ffmpeg.exe" if sys.platform == "win32" else "ffmpeg"
-        
-        if os.path.exists(local_ffmpeg):
-            return os.path.abspath(local_ffmpeg)
-        
+        # Try system ffmpeg first (more reliable than bundled)
         ffmpeg_path = shutil.which("ffmpeg")
         if ffmpeg_path:
             return ffmpeg_path
+        
+        # Check local directory
+        local_ffmpeg = "ffmpeg.exe" if sys.platform == "win32" else "ffmpeg"
+        if os.path.exists(local_ffmpeg):
+            return os.path.abspath(local_ffmpeg)
+        
+        # Check if running as bundled app
+        if getattr(sys, 'frozen', False):
+            bundle_dir = sys._MEIPASS
+            ffmpeg_in_bundle = os.path.join(bundle_dir, "ffmpeg")
+            if os.path.exists(ffmpeg_in_bundle):
+                return ffmpeg_in_bundle
         
         result = messagebox.askyesno(
             "FFMPEG Required",
@@ -89,7 +97,7 @@ class CompactVideoConverter:
         """Verify ffmpeg can run"""
         try:
             result = subprocess.run([self.ffmpeg_path, "-version"], 
-                                  capture_output=True, text=True, timeout=5)
+                                  capture_output=True, text=True, timeout=15)
             if result.returncode != 0:
                 messagebox.showerror("FFmpeg Error", 
                     f"FFmpeg found but not working.\n\nPath: {self.ffmpeg_path}\n\n"

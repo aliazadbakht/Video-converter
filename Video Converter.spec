@@ -2,9 +2,9 @@
 
 
 a = Analysis(
-    ['video_converter_compact_v3_mac.py'],
+    ['video_converter_batch_mac.py'],
     pathex=[],
-    binaries=[],
+    binaries=[('/opt/anaconda3/bin/ffmpeg', '.')],
     datas=[],
     hiddenimports=[],
     hookspath=[],
@@ -22,7 +22,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='Video Converter',
+    name='nuLabs Video Converter',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -38,7 +38,7 @@ exe = EXE(
 )
 app = BUNDLE(
     exe,
-    name='Video Converter.app',
-    icon=None,
+    name='nuLabs Video Converter.app',
+    icon='app_icon.icns',
     bundle_identifier=None,
 )
